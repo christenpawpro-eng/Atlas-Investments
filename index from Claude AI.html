@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stratégie Immobilière UK · Atlas Property</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A86C;
+    --gold-light: #E8C97A;
+    --bg: #080C15;
+    --bg-card: #0F1624;
+    --bg-card-hover: #141C30;
+    --text: #EDE8DC;
+    --muted: #8A8F9E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND */
+  .bg-mesh {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bg-glow-top {
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(ellipse, rgba(201,168,108,0.06) 0%, transparent 70%);
+  }
+  .bg-glow-right {
+    position: absolute; bottom: 20%; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(74,158,255,0.04) 0%, transparent 70%);
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,108,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,108,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, transparent 70%);
+  }
+
+  /* LAYOUT */
+  .container { position: relative; z-index: 1; }
+  .section { padding: 80px 24px; }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+  .max-w-900 { max-width: 900px; margin: 0 auto; }
+  .text-center { text-align: center; }
+
+  /* TYPOGRAPHY */
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .heading-xl {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 84px);
+    font-weight: 700; line-height: 1.05; margin-bottom: 24px;
+  }
+  .heading-lg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 700; line-height: 1.1;
+  }
+  .heading-md {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 700; margin-bottom: 48px;
+  }
+  .gold-text {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .muted { color: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  @keyframes floatUpDown { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes shimmerLine { 0%{transform:scaleX(0)} 100%{transform:scaleX(1)} }
+  @keyframes countUp { from{opacity:0} to{opacity:1} }
+
+  .anim-1 { animation: fadeUp 0.8s ease both; }
+  .anim-2 { animation: fadeUp 0.8s 0.15s ease both; }
+  .anim-3 { animation: fadeUp 0.8s 0.3s ease both; }
+  .anim-4 { animation: fadeUp 0.8s 0.45s ease both; }
+  .anim-5 { animation: fadeUp 0.8s 0.6s ease both; }
+  .float  { animation: floatUpDown 3s ease-in-out infinite; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 100px 24px 80px; text-align: center;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,108,0.1); border: 1px solid rgba(201,168,108,0.35);
+    border-radius: 100px; padding: 8px 20px; margin-bottom: 40px;
+    font-size: 11px; letter-spacing: 0.18em; color: var(--gold); font-weight: 700; text-transform: uppercase;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  .hero-subtitle {
+    font-size: 18px; color: var(--muted); max-width: 560px;
+    line-height: 1.7; margin-bottom: 56px;
+  }
+  .hero-subtitle strong { color: var(--gold-light); font-weight: 600; }
+
+  /* STATS */
+  .stats-row {
+    display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; margin-bottom: 64px;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .scroll-arrow { color: var(--gold); }
+
+  /* PILLARS GRID */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .pillar-card {
+    background: var(--bg-card);
+    border: 1px solid #1E2A42;
+    border-radius: 20px; padding: 28px 24px;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1),
+                box-shadow 0.4s ease, border-color 0.4s ease,
+                background 0.4s ease;
+  }
+  .pillar-card:hover { transform: translateY(-3px); }
+  .pillar-card.active { transform: translateY(-5px); background: var(--bg-card-hover); }
+
+  .pillar-glow {
+    position: absolute; top: -60px; right: -60px;
+    width: 150px; height: 150px; border-radius: 50%;
+    pointer-events: none; transition: opacity 0.4s;
+  }
+
+  .pillar-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+  .pillar-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .pillar-meta { flex: 1; }
+  .pillar-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 4px; font-family: 'DM Sans', sans-serif;
+  }
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2;
+  }
+  .pillar-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .pillar-stat {
+    border-radius: 10px; padding: 6px 12px;
+    text-align: center; flex-shrink: 0;
+  }
+  .pillar-stat-val { font-size: 14px; font-weight: 800; }
+  .pillar-stat-label { font-size: 9px; letter-spacing: 0.05em; opacity: 0.7; }
+
+  .pillar-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .pillar-body.open { max-height: 300px; }
+  .pillar-body-inner { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px; margin-top: 4px; }
+  .pillar-desc { font-size: 14px; color: rgba(237,232,220,0.8); line-height: 1.7; margin-bottom: 14px; }
+  .pillar-example {
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; font-style: italic; line-height: 1.5;
+  }
+  .pillar-toggle {
+    margin-top: 14px; font-size: 12px; display: flex;
+    align-items: center; gap: 6px; color: var(--muted);
+    transition: color 0.3s;
+  }
+  .pillar-toggle .arrow { display: inline-block; transition: transform 0.3s; }
+  .pillar-card.active .pillar-toggle .arrow { transform: rotate(180deg); }
+
+  /* EQUATION */
+  .equation-section {
+    background: var(--bg-card);
+    border-top: 1px solid #1E2A42; border-bottom: 1px solid #1E2A42;
+  }
+  .equation-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(12px, 3vw, 24px); flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .eq-box {
+    border-radius: 16px; padding: 20px 24px; text-align: center;
+  }
+  .eq-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 30px); font-weight: 700; line-height: 1;
+  }
+  .eq-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .eq-op {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 44px); color: var(--muted);
+  }
+  .eq-arrow { text-align: center; font-size: 26px; color: var(--gold); margin: 8px 0 24px; }
+
+  .result-box {
+    border-radius: 20px; padding: clamp(24px, 4vw, 40px);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px;
+  }
+  .result-eyebrow {
+    font-size: 11px; color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .result-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 700; color: var(--gold-light); line-height: 1;
+  }
+  .result-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .result-highlight .result-eyebrow { color: var(--gold); font-weight: 700; }
+  .result-highlight .result-val { font-size: 38px; color: var(--gold); }
+  .result-highlight .result-label { color: rgba(201,168,108,0.8); font-weight: 600; font-size: 14px; }
+
+  /* STEPS */
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+  }
+  .step-card {
+    background: var(--bg-card); border: 1px solid #1E2A42;
+    border-radius: 16px; padding: 24px 20px; cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(201,168,108,0.12); }
+  .step-card.active { background: var(--bg-card-hover); border-color: rgba(201,168,108,0.5); }
+  .step-num-bg {
+    position: absolute; top: -10px; right: -10px;
+    font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 700;
+    color: rgba(201,168,108,0.06); line-height: 1; user-select: none; pointer-events: none;
+  }
+  .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .step-icon { font-size: 28px; }
+  .step-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px;
+  }
+  .step-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER CTA */
+  .footer-divider {
+    width: 60px; height: 2px; margin: 0 auto 40px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #080C15; border-radius: 100px; padding: 16px 40px;
+    font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 0.05em;
+    border: none; transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .cta-btn:hover { opacity: 0.92; transform: translateY(-2px); }
+  .footer-note { margin-top: 60px; font-size: 12px; color: rgba(138,143,158,0.4); letter-spacing: 0.1em; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #0A0E17; }
+  ::-webkit-scrollbar-thumb { background: #2A3548; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh">
+  <div class="bg-glow-top"></div>
+  <div class="bg-glow-right"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<div class="container">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="badge anim-1">
+      <span class="badge-dot"></span>
+      Stratégie Immobilière · Royaume-Uni
+    </div>
+
+    <h1 class="heading-xl anim-2">
+      Faites travailler<br>
+      <span class="gold-text">votre argent</span><br>
+      au UK
+    </h1>
+
+    <p class="hero-subtitle anim-3">
+      Une stratégie en 4 piliers qui transforme un apport de
+      <strong>50 000 £</strong> en un patrimoine qui se refinance
+      et se multiplie — sans impôt sur la plus-value.
+    </p>
+
+    <div class="stats-row anim-4">
+      <div class="stat">
+        <div class="stat-number" data-count="25" data-suffix="%">0%</div>
+        <div class="stat-label">D'apport minimum</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="22500" data-suffix="£">0£</div>
+        <div class="stat-label">Cash récupéré en 3 ans</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="7" data-suffix="%">0%</div>
+        <div class="stat-label">Valorisation annuelle</div>
+      </div>
+    </div>
+
+    <div class="float scroll-arrow anim-5">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 5v14M5 12l7 7 7-7" stroke="#C9A86C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══ PILLARS ═══ -->
+  <section class="section">
+    <div class="max-w">
+      <div class="text-center" style="margin-bottom:60px">
+        <div class="eyebrow">Les 4 Piliers</div>
+        <h2 class="heading-lg">Comment fonctionne<br><span style="color:var(--gold)">la stratégie ?</span></h2>
+        <p class="muted" style="margin-top:16px;font-size:15px">Cliquez sur chaque pilier pour en découvrir les détails</p>
+      </div>
+
+      <div class="pillars-grid" id="pillars">
+
+        <!-- Pilier 1 -->
+        <div class="pillar-card" data-pillar="1" onclick="togglePillar(this)"
+          style="--c:#4A9EFF">
+          <div class="pillar-glow" style="background:radial-gradient(ellipse,rgba(74,158,255,0.15),transparent)"></div>
+          <div class="pillar-header">
+            <div class="pillar-icon" style="background:rgba(74,158,255,0.12);border:1px solid rgba(74,158,255,0.25)">💰</div>
+            <div class="pillar-meta">
+              <div class="pillar-num" style="color:#4A9EFF">Pilier 1</div>
+              <div class="pillar-title">Votre Apport</div>
+              <div class="pillar-sub">25% du prix d'achat</div>
+            </div>
+            <div class="pillar-stat" style="background:rgba(74,158,255,0.1);border:1px solid rgba(74,158,255,0.3)">
+              <div class="pillar-stat-val" style="color:#4A9EFF">×4</div>
+              <div class="pillar-stat-label" style="color:#4A9EFF">Effet de levier</div>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-body-inner">
+              <p class="pillar-desc">Vous investissez seulement 25% du prix du bien. C'est le minimum requis pour un Buy-to-Let Mortgage au Royaume-Uni. Ce levier vous permet de contrôler un actif 4× supérieur à votre mise initiale.</p>
+              <div class="pillar-example" style="background:rgba(74,158,255,0.08);border:1px solid rgba(74,158,255,0.25);color:#4A9EFF">
+                Exemple : 50 000 £ d'apport → bien de 200 000 £
+              </div>
+            </div>
+          </div>
+          <div class="pillar-toggle" style="color:#4A9EFF">
+            <span class="arrow">▼</span> <span class="toggle-text">En savoir plus</span>
+          </div>
+        </div>
+
+        <!-- Pilier 2 -->
+        <div class="pillar-card" data-pillar="2" onclick="togglePillar(this)"
+          style="--c:#9B7FE8">
+          <div class="pillar-glow" style="background:radial-gradient(ellipse,rgba(155,127,232,0.15),transparent)"></div>
+          <div class="pillar-header">
+            <div class="pillar-icon" style="background:rgba(155,127,232,0.12);border:1px solid rgba(155,127,232,0.25)">🏛️</div>
+            <div class="pillar-meta">
+              <div class="pillar-num" style="color:#9B7FE8">Pilier 2</div>
+              <div class="pillar-title">Le Prêt Bancaire</div>
+              <div class="pillar-sub">75% financé par la banque</div>
+            </div>
+            <div class="pillar-stat" style="background:rgba(155,127,232,0.1);border:1px solid rgba(155,127,232,0.3)">
+              <div class="pillar-stat-val" style="color:#9B7FE8">75%</div>
+              <div class="pillar-stat-label" style="color:#9B7FE8">Financé</div>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-body-inner">
+              <p class="pillar-desc">La banque finance 75% du bien. Ce n'est pas une dette — c'est le locataire qui rembourse l'hypothèque chaque mois via le loyer. Vous construisez un patrimoine sans puiser dans votre épargne.</p>
+              <div class="pillar-example" style="background:rgba(155,127,232,0.08);border:1px solid rgba(155,127,232,0.25);color:#9B7FE8">
+                Le loyer couvre les mensualités + génère un cashflow positif
+              </div>
+            </div>
+          </div>
+          <div class="pillar-toggle" style="color:#9B7FE8">
+            <span class="arrow">▼</span> <span class="toggle-text">En savoir plus</span>
+          </div>
+        </div>
+
+        <!-- Pilier 3 -->
+        <div class="pillar-card" data-pillar="3" onclick="togglePillar(this)"
+          style="--c:#4CC98A">
+          <div class="pillar-glow" style="background:radial-gradient(ellipse,rgba(76,201,138,0.15),transparent)"></div>
+          <div class="pillar-header">
+            <div class="pillar-icon" style="background:rgba(76,201,138,0.12);border:1px solid rgba(76,201,138,0.25)">🏠</div>
+            <div class="pillar-meta">
+              <div class="pillar-num" style="color:#4CC98A">Pilier 3</div>
+              <div class="pillar-title">Le Bien Loué</div>
+              <div class="pillar-sub">Rendement + Valorisation</div>
+            </div>
+            <div class="pillar-stat" style="background:rgba(76,201,138,0.1);border:1px solid rgba(76,201,138,0.3)">
+              <div class="pillar-stat-val" style="color:#4CC98A">+7%</div>
+              <div class="pillar-stat-label" style="color:#4CC98A">Annuel moy.</div>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-body-inner">
+              <p class="pillar-desc">Le bien génère deux flux simultanément : le rendement locatif couvre les charges et produit un revenu, tandis que la valeur du bien progresse chaque année grâce à l'appréciation du marché UK.</p>
+              <div class="pillar-example" style="background:rgba(76,201,138,0.08);border:1px solid rgba(76,201,138,0.25);color:#4CC98A">
+                Birmingham, Manchester, Liverpool : +5 à 8%/an historiquement
+              </div>
+            </div>
+          </div>
+          <div class="pillar-toggle" style="color:#4CC98A">
+            <span class="arrow">▼</span> <span class="toggle-text">En savoir plus</span>
+          </div>
+        </div>
+
+        <!-- Pilier 4 -->
+        <div class="pillar-card" data-pillar="4" onclick="togglePillar(this)"
+          style="--c:#C9A86C">
+          <div class="pillar-glow" style="background:radial-gradient(ellipse,rgba(201,168,108,0.15),transparent)"></div>
+          <div class="pillar-header">
+            <div class="pillar-icon" style="background:rgba(201,168,108,0.12);border:1px solid rgba(201,168,108,0.25)">🔄</div>
+            <div class="pillar-meta">
+              <div class="pillar-num" style="color:#C9A86C">Pilier 4</div>
+              <div class="pillar-title">Le Refinancement</div>
+              <div class="pillar-sub">Récupérez votre capital</div>
+            </div>
+            <div class="pillar-stat" style="background:rgba(201,168,108,0.1);border:1px solid rgba(201,168,108,0.3)">
+              <div class="pillar-stat-val" style="color:#C9A86C">0 £ impôt</div>
+              <div class="pillar-stat-label" style="color:#C9A86C">Tax-Free</div>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-body-inner">
+              <p class="pillar-desc">Après 3 ans, le bien a pris de la valeur. Vous contractez un nouveau prêt sur cette nouvelle valeur — et récupérez la différence EN CASH, totalement TAX FREE. Cet argent finance votre prochain investissement.</p>
+              <div class="pillar-example" style="background:rgba(201,168,108,0.08);border:1px solid rgba(201,168,108,0.25);color:#C9A86C">
+                Bien à 200k → vaut 230k → nouveau prêt → 22 500 £ cash en poche
+              </div>
+            </div>
+          </div>
+          <div class="pillar-toggle" style="color:#C9A86C">
+            <span class="arrow">▼</span> <span class="toggle-text">En savoir plus</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EQUATION ═══ -->
+  <section class="section equation-section">
+    <div class="max-w-900 text-center">
+      <div class="eyebrow">L'Équation Gagnante</div>
+      <h2 class="heading-md">La mécanique de l'effet de levier</h2>
+
+      <div class="equation-row">
+        <div class="eq-box" style="background:rgba(74,158,255,0.1);border:1px solid rgba(74,158,255,0.25)">
+          <div class="eq-val" style="color:#4A9EFF">50 000 £</div>
+          <div class="eq-label">Votre apport</div>
+        </div>
+        <div class="eq-op">+</div>
+        <div class="eq-box" style="background:rgba(155,127,232,0.1);border:1px solid rgba(155,127,232,0.25)">
+          <div class="eq-val" style="color:#9B7FE8">150 000 £</div>
+          <div class="eq-label">Prêt bancaire</div>
+        </div>
+        <div class="eq-op">=</div>
+        <div class="eq-box" style="background:rgba(76,201,138,0.1);border:1px solid rgba(76,201,138,0.25)">
+          <div class="eq-val" style="color:#4CC98A">200 000 £</div>
+          <div class="eq-label">Bien immobilier</div>
+        </div>
+      </div>
+
+      <div class="eq-arrow">↓ <span style="font-size:14px;color:var(--muted);vertical-align:middle">3 ans plus tard</span></div>
+
+      <div class="result-box" style="background:rgba(201,168,108,0.07);border:1px solid rgba(201,168,108,0.25)">
+        <div>
+          <div class="result-eyebrow">Nouvelle valeur</div>
+          <div class="result-val">230 000 £</div>
+          <div class="result-label">+15% de valorisation</div>
+        </div>
+        <div>
+          <div class="result-eyebrow">Nouveau prêt (75%)</div>
+          <div class="result-val">172 500 £</div>
+          <div class="result-label">Refinancement</div>
+        </div>
+        <div class="result-highlight">
+          <div class="result-eyebrow">✦ Cash récupéré</div>
+          <div class="result-val">22 500 £</div>
+          <div class="result-label">TAX FREE 🎯</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEPS ═══ -->
+  <section class="section">
+    <div class="max-w">
+      <div class="text-center" style="margin-bottom:60px">
+        <div class="eyebrow">Le Processus</div>
+        <h2 class="heading-lg">6 étapes pour <span style="color:var(--gold)">bâtir votre patrimoine</span></h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num-bg">01</div>
+          <div class="step-header">
+            <span class="step-icon">🏗️</span>
+            <span class="step-label">Étape 01</span>
+          </div>
+          <div class="step-title">Achat</div>
+          <div class="step-desc">25% d'apport + 75% crédit bancaire. Vous contrôlez un actif 4× votre mise.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-bg">02</div>
+          <div class="step-header">
+            <span class="step-icon">📋</span>
+            <span class="step-label">Étape 02</span>
+          </div>
+          <div class="step-title">Location</div>
+          <div class="step-desc">Le locataire rembourse le crédit. Vous générez un cashflow positif chaque mois.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-bg">03</div>
+          <div class="step-header">
+            <span class="step-icon">📈</span>
+            <span class="step-label">Étape 03</span>
+          </div>
+          <div class="step-title">Croissance</div>
+          <div class="step-desc">La valeur du bien augmente chaque année. Votre patrimoine net s'accroît automatiquement.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-bg">04</div>
+          <div class="step-header">
+            <span class="step-icon">🔄</span>
+            <span class="step-label">Étape 04</span>
+          </div>
+          <div class="step-title">Refinancement</div>
+          <div class="step-desc">Nouveau prêt sur la nouvelle valeur du bien. La différence vous revient en cash.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-bg">05</div>
+          <div class="step-header">
+            <span class="step-icon">💸</span>
+            <span class="step-label">Étape 05</span>
+          </div>
+          <div class="step-title">Cash Tax-Free</div>
+          <div class="step-desc">Récupération des liquidités sans impôt sur la plus-value. Prêt à réinvestir.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-bg">06</div>
+          <div class="step-header">
+            <span class="step-icon">♾️</span>
+            <span class="step-label">Étape 06</span>
+          </div>
+          <div class="step-title">Répétition</div>
+          <div class="step-desc">Le cash finance le 2e bien, puis le 3e. Le portefeuille se finance lui-même.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section" style="border-top:1px solid #1E2A42; text-align:center">
+    <div class="footer-divider"></div>
+    <h2 class="heading-lg" style="margin-bottom:20px">
+      Prêt à faire travailler<br>
+      <span class="gold-text">votre capital ?</span>
+    </h2>
+    <p class="muted" style="font-size:16px;max-width:480px;margin:0 auto 40px;line-height:1.7">
+      Atlas Property gère tout de A à Z — sourcing, financement, gestion locative, refinancement. Vous investissez. Nous exécutons.
+    </p>
+    <a href="#" class="cta-btn">
+      Réserver votre appel stratégie <span>→</span>
+    </a>
+    <div class="footer-note">ATLAS PROPERTY · STRATÉGIE IMMOBILIÈRE UK</div>
+  </section>
+
+</div><!-- /container -->
+
+<script>
+  // ── Toggle pillar cards ──
+  function togglePillar(card) {
+    const isActive = card.classList.contains('active');
+    // Close all
+    document.querySelectorAll('.pillar-card').forEach(c => {
+      c.classList.remove('active');
+      c.querySelector('.pillar-body').classList.remove('open');
+      c.querySelector('.toggle-text').textContent = 'En savoir plus';
+      c.querySelector('.arrow').style.transform = 'rotate(0deg)';
+    });
+    if (!isActive) {
+      card.classList.add('active');
+      card.querySelector('.pillar-body').classList.add('open');
+      card.querySelector('.toggle-text').textContent = 'Réduire';
+      card.querySelector('.arrow').style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // ── Animated counters ──
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = current.toLocaleString('fr-FR') + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // ── Intersection observer for counters ──
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // ── Fade-in on scroll ──
+  const fadeEls = document.querySelectorAll('.step-card, .pillar-card, .eq-box, .result-box');
+  const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '0';
+        entry.target.style.transform = 'translateY(20px)';
+        entry.target.style.transition = `opacity 0.6s ${i * 0.08}s ease, transform 0.6s ${i * 0.08}s ease`;
+        requestAnimationFrame(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        });
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => {
+    el.style.opacity = '0';
+    fadeObserver.observe(el);
+  });
+</script>
+</body>
+</html>
